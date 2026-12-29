@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # tuza-saturation-lean
 
 Standalone, zero-import Lean `4.37.1` formalization closing `arXiv:2612.41430` (Mei Lu, Yilin Pan, Haixiang Zhang, *"A counterexample to Tuza's saturation conjecture"*, December 2026) end-to-end: exact lower limit `liminf sat(n, H) / n = 47 / 2`, gap bound `1364 * n <= 29 * twoEdges G + 65528` for `n % 28 != 10`, and `tuza_saturation_not_converges` refuting convergence to any rational limit `cNum / cDen`.
