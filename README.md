@@ -1,0 +1,72 @@
+# tuza-saturation-lean
+
+Standalone, zero-import Lean `4.37.1` formalization of Sections 1-2, the exact lower-limit proof `liminf sat(n, H) / n = 47 / 2`, and the covering clique-isolation lemma (`lem_cover_no_touch`) from `arXiv:2612.41430` (Mei Lu, Yilin Pan, Haixiang Zhang, *"A counterexample to Tuza's saturation conjecture"*, December 2026).
+
+- Zero Mathlib, zero `Std`, zero imports (`0` imports total).
+- Zero `sorry`, zero `native_decide`, zero `set_option`, zero custom axioms.
+- Compiles cleanly with `lean -DautoImplicit=false TuzaSaturation.lean` (`0` errors; minor deprecation/unused-simp warnings only).
+- All `16/16` headline theorems depend strictly on `[propext, Classical.choice, Quot.sound]` or fewer (`h_order`: `[propext]`; `nodup_allHVerts`: `[propext, Quot.sound]`).
+
+## What Is Proved (`TuzaSaturation.lean`)
+
+The 111-vertex graph `H` is represented structurally as the disjoint union `A (28) + B (28) + C (23) + D (22) + S (10)` with `X ⊂ A`, `Y ⊂ B` (`|X| = |Y| = 3`), `a ∈ X`, `b ∈ Y`, `S = U (5) + V (4) + {z}`, complete joins `S - (X ∪ Y)`, `U - C`, `V - D`, and the single edge `ab`.
+
+| Theorem | Axioms | Statement |
+| --- | --- | --- |
+| `h_order` | `[propext]` | `allHVerts.length = 111`. |
+| `nodup_allHVerts` | `[propext, Quot.sound]` | All 111 vertices of `H` are distinct. |
+| `h_3_connected` | `[propext, Classical.choice, Quot.sound]` | Deleting any 2 vertices leaves `H` connected. |
+| `lem_weight` | `[propext, Classical.choice, Quot.sound]` | Exact degree table, codegree `>= 10` (unique edge `ab`), Cameron-Puleo weight `>= 48` (equality iff `isWt48Edge`, 21 edges). |
+| `lem_delete` | `[propext, Classical.choice, Quot.sound]` | Deleting any 10 vertices from `H` leaves a connected component of order `>= 29`. |
+| `jmGraph_isHFree` | `[propext, Classical.choice, Quot.sound]` | `J_m = K_{10} ∨ m K_{28}` is `H`-free for all `m : Nat`. |
+| `jmGraph_isHSaturated` | `[propext, Classical.choice, Quot.sound]` | `J_m` is `H`-saturated for all `m >= 4`. |
+| `jmGraph_twoEdges` | `[propext, Classical.choice, Quot.sound]` | Exact `twoEdges (jmGraph m) = 47 * (10 + 28 * m) - 380`. |
+| `tuza_upper_jm` | `[propext, Classical.choice, Quot.sound]` | For all `m >= 4`, there exists an `H`-saturated graph on `n = 10 + 28 * m` vertices with `2 * e(G) = 47 * n - 380`. |
+| `saturated_pair_eq` | `[propext, Classical.choice, Quot.sound]` | Equation (3.1): local degree and codegree bounds for every non-edge of an `H`-saturated graph. |
+| `twoEdges_decomp` | `[propext, Classical.choice, Quot.sound]` | Equation (3.3): `2 * e(G) = 2 * e(G[W]) + sum_{v in R} (deg_G(v) + b_v)`. |
+| `tuza_lower_bound` | `[propext, Classical.choice, Quot.sound]` | For all `n : Nat` and every `H`-saturated graph `G` on `n` vertices, `47 * n <= twoEdges G + 47 * 48` (giving exact `liminf sat(n, H) / n = 47 / 2` together with `tuza_upper_jm`). |
+| `exists_inj_list` | `[propext, Classical.choice, Quot.sound]` | Injective map between duplicate-free lists with `src.length <= dst.length`. |
+| `exists_inj_list_with_sub` | `[propext, Classical.choice, Quot.sound]` | Injective map respecting a prescribed subset target. |
+| `hasCopy_of_sub_embedding` | `[propext, Classical.choice, Quot.sound]` | Equation (2.1): extending an embedding of `H - T` in `G - P` to `H` in `G` when `P` is a 10-element set of universal vertices. |
+| `lem_cover_no_touch` | `[propext, Classical.choice, Quot.sound]` | Lemma 2.2: all 3 deletion cases (`j = 0`, `5 <= j <= 27`, `1 <= j <= 4`) proving no two distinct `28`-cliques in `G - P` intersect or share an edge (given 3 isolated `K_{28}` components). |
+
+## Honest Scope
+
+This initial release formalizes Sections 1-2, `tuza_upper_jm`, `tuza_lower_bound` (establishing exact `liminf_{n -> inf} sat(n, H) / n = 47 / 2`), and `lem_cover_no_touch` (Lemma 2.2). The remaining Section 3 lemmas (`lem_types`, `lem_II`, `lem_I`, and the `n % 28 != 10` gap bound `47 / 2 + 1 / 58` yielding non-convergence) are reserved for a follow-up file.
+
+## Verification
+
+```sh
+lean --version
+# Lean (version 4.37.1, ...)
+
+lean -DautoImplicit=false TuzaSaturation.lean
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+To verify axioms for all 16 headline theorems:
+
+```sh
+{ cat TuzaSaturation.lean; printf '
+#print axioms TuzaSaturation.h_order
+#print axioms TuzaSaturation.nodup_allHVerts
+#print axioms TuzaSaturation.h_3_connected
+#print axioms TuzaSaturation.lem_weight
+#print axioms TuzaSaturation.lem_delete
+#print axioms TuzaSaturation.jmGraph_isHFree
+#print axioms TuzaSaturation.jmGraph_isHSaturated
+#print axioms TuzaSaturation.jmGraph_twoEdges
+#print axioms TuzaSaturation.tuza_upper_jm
+#print axioms TuzaSaturation.saturated_pair_eq
+#print axioms TuzaSaturation.twoEdges_decomp
+#print axioms TuzaSaturation.tuza_lower_bound
+#print axioms TuzaSaturation.exists_inj_list
+#print axioms TuzaSaturation.exists_inj_list_with_sub
+#print axioms TuzaSaturation.hasCopy_of_sub_embedding
+#print axioms TuzaSaturation.lem_cover_no_touch
+'; } | lean -DautoImplicit=false --stdin
+```
+
+## Author
+
+Jarett Dunn (`@staccoverflow`). Licensed under the MIT License.
