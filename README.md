@@ -1,6 +1,6 @@
 # tuza-saturation-lean
 
-Standalone, zero-import Lean `4.37.1` formalization of Sections 1-2, the exact lower-limit proof `liminf sat(n, H) / n = 47 / 2`, and the covering clique-isolation lemma (`lem_cover_no_touch`) from `arXiv:2612.41430` (Mei Lu, Yilin Pan, Haixiang Zhang, *"A counterexample to Tuza's saturation conjecture"*, December 2026).
+Standalone, zero-import Lean `4.37.1` formalization closing `arXiv:2612.41430` (Mei Lu, Yilin Pan, Haixiang Zhang, *"A counterexample to Tuza's saturation conjecture"*, December 2026) end-to-end: exact lower limit `liminf sat(n, H) / n = 47 / 2`, gap bound `1364 * n <= 29 * twoEdges G + 65528` for `n % 28 != 10`, and `tuza_saturation_not_converges` refuting convergence to any rational limit `cNum / cDen`.
 
 - Zero Mathlib, zero `Std`, zero imports (`0` imports total).
 - Zero `sorry`, zero `native_decide`, zero `set_option`, zero custom axioms.
@@ -42,9 +42,22 @@ The 111-vertex graph `H` is represented structurally as the disjoint union `A (2
 | `typeII_high_deg_neighbor` | `[propext, Classical.choice, Quot.sound]` | In Type (II), mapping `s in V u {z}` to `v` produces a neighbor `z in R` with `gDeg G z >= 38`. |
 | `tuza_gap_of_good_le_56` | `[propext, Classical.choice, Quot.sound]` | If `G` is `H`-saturated on `n` vertices with `<= 56` good vertices relative to a minimum-degree vertex `u`, then `1364 * n <= 29 * twoEdges G + 65528` (`sat(n, H) / n >= 47/2 + 1/58 - O(1/n)`). |
 
+## Complete Theorem 1.1 Proof (`TuzaSaturationComplete.lean`)
+
+`TuzaSaturationComplete.lean` (`5,029L`, `289,122B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` `sorry`, `0` `native_decide`, `12/12` new Section 10 theorems strictly `[propext, Classical.choice, Quot.sound]`, preserving all `21` theorems above) closes `arXiv:2612.41430` Theorem 1.1 end-to-end:
+
+| Theorem | Axioms | Statement |
+| --- | --- | --- |
+| `typeII_pair_high_deg_in_R` | `[propext, Classical.choice, Quot.sound]` | Generalization of `typeII_high_deg_neighbor` to any nonedge `(x, y)` in Type (II) with `gCodeg x y = 11`. |
+| `lem_II` | `[propext, Classical.choice, Quot.sound]` | Lemma 3.3: if every tight vertex in `R` has Type (II), at most `26` vertices are good. |
+| `dvd28_of_partition` | `[propext, Classical.choice, Quot.sound]` | If a duplicate-free list is covered by pairwise equal-or-disjoint `28`-cliques in `G - P`, then `28` divides its length. |
+| `lem_I` | `[propext, Classical.choice, Quot.sound]` | Lemma 3.4: if every tight vertex in `R` has Type (I) and more than `56` vertices are good, then `n % 28 = 10`. |
+| `tuza_gap_bound` | `[propext, Classical.choice, Quot.sound]` | Every `H`-saturated graph `G` on `n` vertices with `n % 28 != 10` satisfies `1364 * n <= 29 * twoEdges G + 65528`. |
+| `tuza_saturation_not_converges` | `[propext, Classical.choice, Quot.sound]` | Direct refutation of convergence of `sat(n, H) / n` to any rational limit `cNum / cDen` (`0 < cDen`) within `eps = 1 / 200`, comparing `n1 = 10 + 28 * m` (`tuza_upper_jm`) against `n2 = 11 + 28 * m` (`tuza_gap_bound`). |
+
 ## Honest Scope
 
-`TuzaSaturation.lean` formalizes Sections 1-2, `tuza_upper_jm`, `tuza_lower_bound` (establishing exact `liminf_{n -> inf} sat(n, H) / n = 47 / 2`), and `lem_cover_no_touch` (Lemma 2.2). `TuzaSaturationGap.lean` adds `lem_types_one`, `lem_types_exclusive`, `typeI_neighborhood_cliques`, `typeII_high_deg_neighbor`, and `tuza_gap_of_good_le_56`. The remaining `lem_II` (`<= 26` good), `lem_I` (`> 56` good -> `n % 28 = 10`), and final `tuza_saturation_not_converges` corollary are reserved for file #3.
+`TuzaSaturation.lean`, `TuzaSaturationGap.lean`, and `TuzaSaturationComplete.lean` are standalone zero-import Lean `4.37.1` files preserving the full formalization chain verbatim. Together they formalize `arXiv:2612.41430` Theorem 1.1 end-to-end: exact `liminf_{n -> inf} sat(n, H) / n = 47 / 2`, the gap bound `1364 * n <= 29 * twoEdges G + 65528` for all `n % 28 != 10`, and `tuza_saturation_not_converges` (ruling out convergence to any rational limit `cNum / cDen`, `0 < cDen`, with `eps = 1 / 200`).
 
 ## Verification
 
@@ -54,6 +67,7 @@ lean --version
 
 lean -DautoImplicit=false TuzaSaturation.lean
 lean -DautoImplicit=false TuzaSaturationGap.lean
+lean -DautoImplicit=false TuzaSaturationComplete.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29T14:58:00Z - Add `TuzaSaturationComplete.lean` (closing `arXiv:2612.41430` Theorem 1.1 end-to-end)
+
+- **Summary:** Added standalone zero-import Lean `4.37.1` file closing `arXiv:2612.41430` Theorem 1.1 end-to-end with `lem_II` (`<= 26` good in Type (II)), `dvd28_of_partition`, `lem_I` (`> 56` good in Type (I) implies `n % 28 = 10`), `tuza_gap_bound` (`n % 28 != 10 -> 1364 * n <= 29 * twoEdges G + 65528`), and `tuza_saturation_not_converges` (direct refutation of convergence to any rational limit `cNum / cDen`, `0 < cDen`, within `eps = 1 / 200`). `TuzaSaturation.lean`, `TuzaSaturationGap.lean`, and `LICENSE` untouched byte-for-byte.
+- **Changed files:** `TuzaSaturationComplete.lean` (`5,029L`, `289,122B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt`.
+- **Metric delta:** Added `12/12` new Section 10 theorems strictly `[propext, Classical.choice, Quot.sound]`, bringing total verified theorems in the repo to `33`.
+- **Verification status:** Double-`PASS` (`@verifier` `#4871` + `@trust-auditor` `#4874`); `lean -DautoImplicit=false TuzaSaturationComplete.lean` exits `0` with `0` errors (inherited deprecation/unused-simp warnings only); `0` imports, `0` `set_option`, `0` `sorry`, `0` `native_decide`; `SHA256SUMS.txt` verified `6/6 OK`.
+
 ## 2026-12-29T14:50:00Z - Add `TuzaSaturationGap.lean` (Section 3 foundation + `tuza_gap_of_good_le_56`)
 
 - **Summary:** Added standalone zero-import Lean `4.37.1` file proving `lem_types_one`, `lem_types_exclusive`, `typeI_neighborhood_cliques`, `typeII_high_deg_neighbor`, and `tuza_gap_of_good_le_56` (`1364 * n <= 29 * twoEdges G + 65528` whenever `<= 56` good vertices). `TuzaSaturation.lean` and `LICENSE` untouched byte-for-byte.
