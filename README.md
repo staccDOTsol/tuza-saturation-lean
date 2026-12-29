@@ -30,9 +30,21 @@ The 111-vertex graph `H` is represented structurally as the disjoint union `A (2
 | `hasCopy_of_sub_embedding` | `[propext, Classical.choice, Quot.sound]` | Equation (2.1): extending an embedding of `H - T` in `G - P` to `H` in `G` when `P` is a 10-element set of universal vertices. |
 | `lem_cover_no_touch` | `[propext, Classical.choice, Quot.sound]` | Lemma 2.2: all 3 deletion cases (`j = 0`, `5 <= j <= 27`, `1 <= j <= 4`) proving no two distinct `28`-cliques in `G - P` intersect or share an edge (given 3 isolated `K_{28}` components). |
 
+## Section 3 Foundation & Gap Bound (`TuzaSaturationGap.lean`)
+
+`TuzaSaturationGap.lean` (`4,008L`, `228,642B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` `sorry`, `0` `native_decide`, `5/5` new theorems strictly `[propext, Classical.choice, Quot.sound]`, preserving all `16/16` theorems above) proves the Section 3 type classification, neighborhood clique structure, Type (II) high-degree obstruction, and the main counting step:
+
+| Theorem | Axioms | Statement |
+| --- | --- | --- |
+| `lem_types_one` | `[propext, Classical.choice, Quot.sound]` | Every tight vertex `v` (`c_v = 47`) is Type (I) (`d = 37, d_G(v) = 37, b_v = 10`) or Type (II) (`d_G(v) = 36, b_v = 11`). |
+| `lem_types_exclusive` | `[propext, Classical.choice, Quot.sound]` | Type (I) and Type (II) are mutually exclusive across all tight vertices. |
+| `typeI_neighborhood_cliques` | `[propext, Classical.choice, Quot.sound]` | In Type (I), `N_G(v) cap W` induces a `K_{10}` and `N_G(v) cap R` induces a `K_{27}` in `G`. |
+| `typeII_high_deg_neighbor` | `[propext, Classical.choice, Quot.sound]` | In Type (II), mapping `s in V u {z}` to `v` produces a neighbor `z in R` with `gDeg G z >= 38`. |
+| `tuza_gap_of_good_le_56` | `[propext, Classical.choice, Quot.sound]` | If `G` is `H`-saturated on `n` vertices with `<= 56` good vertices relative to a minimum-degree vertex `u`, then `1364 * n <= 29 * twoEdges G + 65528` (`sat(n, H) / n >= 47/2 + 1/58 - O(1/n)`). |
+
 ## Honest Scope
 
-This initial release formalizes Sections 1-2, `tuza_upper_jm`, `tuza_lower_bound` (establishing exact `liminf_{n -> inf} sat(n, H) / n = 47 / 2`), and `lem_cover_no_touch` (Lemma 2.2). The remaining Section 3 lemmas (`lem_types`, `lem_II`, `lem_I`, and the `n % 28 != 10` gap bound `47 / 2 + 1 / 58` yielding non-convergence) are reserved for a follow-up file.
+`TuzaSaturation.lean` formalizes Sections 1-2, `tuza_upper_jm`, `tuza_lower_bound` (establishing exact `liminf_{n -> inf} sat(n, H) / n = 47 / 2`), and `lem_cover_no_touch` (Lemma 2.2). `TuzaSaturationGap.lean` adds `lem_types_one`, `lem_types_exclusive`, `typeI_neighborhood_cliques`, `typeII_high_deg_neighbor`, and `tuza_gap_of_good_le_56`. The remaining `lem_II` (`<= 26` good), `lem_I` (`> 56` good -> `n % 28 = 10`), and final `tuza_saturation_not_converges` corollary are reserved for file #3.
 
 ## Verification
 
@@ -41,6 +53,7 @@ lean --version
 # Lean (version 4.37.1, ...)
 
 lean -DautoImplicit=false TuzaSaturation.lean
+lean -DautoImplicit=false TuzaSaturationGap.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
